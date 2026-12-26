@@ -1,0 +1,652 @@
+@import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* EventCheck Light Mode — "Electric Obsidian & Coral Pulse" (Unchanged) */
+  --color-cream: #f7f7f9;
+  --color-cream-light: #efeff4;
+  --color-cream-dark: #e2e5ed;
+
+  /* Deep Carbon Obsidian dark surfaces & typography */
+  --color-navy: #111322;
+  --color-navy-deep: #090a12;
+  --color-navy-soft: #52586d;
+  --color-navy-muted: #747b91;
+
+  /* Electric Coral-Rose primary energy accent */
+  --color-pink: #ff4d6d;
+  --color-pink-hover: #e03455;
+  --color-pink-soft: #ffe8ed;
+
+  /* Electric Indigo secondary spark & warm Amber highlight */
+  --color-lilac: #5b5fef;
+  --color-lilac-soft: #ecedfe;
+  --color-gold: #ff9f43;
+  --color-gold-soft: #fff3e6;
+
+  --color-surface: #ffffff;
+  --color-surface-warm: #f2f3f7;
+  --color-border-warm: #e4e6ec;
+
+  /* Accessible Semantic Status Colors */
+  --color-success: #0d9468;
+  --color-success-bg: #e6f7f1;
+  --color-danger: #d62839;
+  --color-danger-bg: #fdecef;
+  --color-warning: #d97706;
+  --color-warning-bg: #fef3c7;
+
+  /* Editorial Typography Pairing */
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Crisp Kinetic Shadows */
+  --shadow-card: 0 1px 3px rgba(17, 19, 34, 0.05), 0 12px 30px -12px rgba(17, 19, 34, 0.09);
+  --shadow-card-hover:
+    0 10px 26px -8px rgba(17, 19, 34, 0.14), 0 24px 48px -16px rgba(91, 95, 239, 0.2);
+  --shadow-pink: 0 12px 28px -10px rgba(255, 77, 109, 0.55);
+  --shadow-navy: 0 14px 32px -12px rgba(17, 19, 34, 0.45);
+
+  /* Border Radius */
+  --radius-card: 1.5rem;
+  --radius-ticket: 1.75rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-cream);
+    color: var(--color-navy);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-cream);
+    color: var(--color-navy);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background-color: var(--color-pink);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-pink);
+    outline-offset: 2px;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  font-variation-settings:
+    'SOFT' 70,
+    'WONK' 1;
+}
+
+/* Crisp Electric Energy Mesh Hero Surface (Light Mode) */
+.bg-warm-glow {
+  background:
+    radial-gradient(ellipse 62% 55% at 12% 14%, rgba(255, 77, 109, 0.14), transparent 64%),
+    radial-gradient(ellipse 54% 48% at 88% 18%, rgba(91, 95, 239, 0.16), transparent 62%),
+    radial-gradient(ellipse 42% 38% at 62% 88%, rgba(255, 159, 67, 0.1), transparent 65%),
+    linear-gradient(180deg, #f7f7f9 0%, #f1f2f7 100%);
+}
+
+.bg-editorial-grid {
+  background-image:
+    radial-gradient(rgba(17, 19, 34, 0.08) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 232, 237, 0.3), rgba(236, 237, 254, 0.3));
+  background-size:
+    28px 28px,
+    100% 100%;
+}
+
+/* Coral-to-Indigo Electric Gradient Text (Light Mode) */
+.text-orchid-gradient {
+  background: linear-gradient(120deg, #ff4d6d 0%, #5b5fef 70%, #3d41d4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Deep Obsidian Gradient Panel (Light Mode) */
+.bg-velvet-gradient {
+  background: linear-gradient(145deg, #111322 0%, #1b1e36 55%, #0c0e1a 100%);
+}
+
+/* Kinetic Coral-to-Indigo Primary Button (Light Mode) */
+.btn-orchid-gradient {
+  background: linear-gradient(120deg, #ff4d6d 0%, #f03861 52%, #5b5fef 100%);
+  background-size: 185% 185%;
+  background-position: 0% 50%;
+  transition:
+    background-position 0.45s ease,
+    box-shadow 0.25s ease,
+    transform 0.2s ease;
+}
+
+.btn-orchid-gradient:hover:not(:disabled) {
+  background-position: 100% 50%;
+  box-shadow: 0 14px 30px -10px rgba(255, 77, 109, 0.58);
+}
+
+/* Perforated ticket stub divider */
+.ticket-divider {
+  position: relative;
+  border-top: 2px dashed rgba(17, 19, 34, 0.14);
+}
+
+.ticket-notch-left,
+.ticket-notch-right {
+  position: absolute;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background-color: var(--notch-bg, #f7f7f9);
+  transform: translateY(-50%);
+  z-index: 2;
+  box-shadow: inset 0 1px 4px rgba(17, 19, 34, 0.08);
+}
+
+.ticket-notch-left {
+  left: -13px;
+}
+
+.ticket-notch-right {
+  right: -13px;
+}
+
+/* ============================================================
+   HERO TICKET — Always Reversed Contrast vs Active Theme
+   Light Mode -> Naturally dark obsidian ticket
+   Dark Mode  -> Crisp bright white ticket (#FFFFFF + #0F1B3D + #FF3D8B)
+   ============================================================ */
+.hero-ticket {
+  background: linear-gradient(180deg, #1a1e34 0%, #141729 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  box-shadow:
+    0 24px 54px -18px rgba(17, 19, 34, 0.45),
+    0 8px 20px -10px rgba(255, 77, 109, 0.22);
+  --notch-bg: #f3f3f8;
+}
+
+.hero-ticket-header {
+  background: linear-gradient(145deg, #111322 0%, #202542 100%);
+  color: #ffffff;
+}
+
+.hero-ticket-kicker {
+  color: #ff9ab0;
+}
+
+.hero-ticket-subtitle {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.hero-ticket-divider {
+  position: relative;
+  border-top: 2px dashed rgba(255, 255, 255, 0.18);
+}
+
+.hero-ticket-code {
+  color: #ffffff;
+}
+
+.hero-ticket-meta {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.hero-ticket-qr-frame {
+  background-color: #ffffff;
+  border: 1px solid rgba(255, 77, 109, 0.35);
+  box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.45);
+}
+
+.hero-ticket-backdrop {
+  background: linear-gradient(135deg, #ff4d6d 0%, #5b5fef 100%);
+  opacity: 0.42;
+}
+
+/* Reversed in Dark Mode -> Bright White Ticket */
+html.dark .hero-ticket {
+  background: #ffffff;
+  border: 1px solid rgba(255, 61, 139, 0.35);
+  color: #0f1b3d;
+  box-shadow:
+    0 28px 60px -18px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.8),
+    0 12px 32px -12px rgba(255, 61, 139, 0.35);
+  --notch-bg: #0f1b3d;
+}
+
+html.dark .hero-ticket-header {
+  background: linear-gradient(145deg, #ffffff 0%, #f7f4fb 100%);
+  color: #0f1b3d;
+}
+
+html.dark .hero-ticket-kicker {
+  color: #ff3d8b;
+}
+
+html.dark .hero-ticket-subtitle {
+  color: #42527a;
+}
+
+html.dark .hero-ticket-divider {
+  border-top-color: rgba(15, 27, 61, 0.16);
+}
+
+html.dark .hero-ticket-code {
+  color: #0f1b3d;
+}
+
+html.dark .hero-ticket-meta {
+  color: #53648c;
+}
+
+html.dark .hero-ticket-qr-frame {
+  background-color: #ffffff;
+  border: 1px solid rgba(15, 27, 61, 0.12);
+  box-shadow: 0 8px 20px -10px rgba(15, 27, 61, 0.18);
+}
+
+html.dark .hero-ticket-backdrop {
+  background: linear-gradient(135deg, #ff3d8b 0%, #ff7ab0 100%);
+  opacity: 0.72;
+}
+
+html.dark .hero-ticket .ticket-notch-left,
+html.dark .hero-ticket .ticket-notch-right {
+  background-color: #0f1b3d !important;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* Kinetic Infinite Marquee */
+@keyframes ec-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: ec-marquee 26s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Slow Floating Sparkle */
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(6deg);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 6.5s ease-in-out infinite;
+}
+
+/* Scanner animated laser beam */
+@keyframes scan-beam {
+  0%,
+  100% {
+    transform: translateY(0%);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(236px);
+    opacity: 1;
+  }
+}
+
+.animate-scan-beam {
+  animation: scan-beam 2.2s ease-in-out infinite;
+}
+
+/* Subtle Specular Foil Sheen */
+.foil-overlay {
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 77, 109, 0.14) 40%,
+    rgba(91, 95, 239, 0.16) 54%,
+    rgba(255, 159, 67, 0.08) 66%,
+    transparent 82%
+  );
+  mix-blend-mode: soft-light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scan-beam,
+  .animate-marquee,
+  .animate-float-slow {
+    animation: none;
+  }
+  .animate-scan-beam {
+    transform: translateY(118px);
+  }
+}
+
+/* Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f7f7f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(255, 77, 109, 0.5), rgba(91, 95, 239, 0.5));
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ff4d6d, #5b5fef);
+}
+
+/* Clean html5-qrcode video styling */
+#eventcheck-qr-reader {
+  border: none !important;
+}
+
+#eventcheck-qr-reader video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 1rem;
+}
+
+#eventcheck-qr-reader__dashboard,
+#eventcheck-qr-reader__header_message {
+  display: none !important;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* ============================================================
+   DARK MODE — Navy #0F1B3D, White #FFFFFF, Hot Pink #FF3D8B
+   ============================================================ */
+html.dark {
+  --color-cream: #0f1b3d;
+  --color-cream-light: #162552;
+  --color-cream-dark: #1f3168;
+  --color-surface: #14224b;
+  --color-surface-warm: #192a5b;
+  --color-border-warm: #263973;
+
+  --color-pink: #ff3d8b;
+  --color-pink-hover: #e52976;
+  --color-pink-soft: #3a1742;
+
+  --color-lilac: #ff6ba6;
+  --color-lilac-soft: #26255a;
+  --color-gold: #ff8fb9;
+  --color-gold-soft: #321d48;
+
+  --color-success: #34d399;
+  --color-success-bg: #0f3038;
+  --color-danger: #ff6b93;
+  --color-danger-bg: #3b1734;
+  --color-warning: #fbbf24;
+  --color-warning-bg: #332724;
+
+  --shadow-card: 0 2px 8px rgba(4, 9, 24, 0.35), 0 14px 36px -14px rgba(4, 9, 24, 0.55);
+  --shadow-card-hover:
+    0 12px 30px -8px rgba(4, 9, 24, 0.6), 0 24px 50px -16px rgba(255, 61, 139, 0.32);
+  --shadow-pink: 0 12px 28px -10px rgba(255, 61, 139, 0.6);
+  --shadow-navy: 0 14px 32px -12px rgba(4, 9, 24, 0.7);
+
+  --notch-bg: #0f1b3d;
+}
+
+html.dark body {
+  background-color: #0f1b3d;
+  color: #ffffff;
+}
+
+html.dark .text-navy {
+  color: #ffffff;
+}
+
+html.dark .text-navy-soft {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+html.dark .text-navy-muted {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Keep crisp white text on solid hot pink buttons/badges */
+html.dark .bg-pink.text-navy,
+html.dark .bg-pink-soft.text-navy,
+html.dark .btn-orchid-gradient,
+html.dark .text-cream,
+html.dark .text-cream-light {
+  color: #ffffff;
+}
+
+/* Guarantee ALL text-cream & text-cream-light opacity utilities stay light in dark mode */
+html.dark [class*='text-cream/55'],
+html.dark [class*='text-cream-light/55'] {
+  color: rgba(255, 255, 255, 0.58) !important;
+}
+
+html.dark [class*='text-cream/60'],
+html.dark [class*='text-cream-light/60'] {
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
+html.dark [class*='text-cream/65'],
+html.dark [class*='text-cream-light/65'] {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+html.dark [class*='text-cream/70'],
+html.dark [class*='text-cream-light/70'] {
+  color: rgba(255, 255, 255, 0.76) !important;
+}
+
+html.dark [class*='text-cream/75'],
+html.dark [class*='text-cream-light/75'] {
+  color: rgba(255, 255, 255, 0.82) !important;
+}
+
+html.dark [class*='text-cream/80'],
+html.dark [class*='text-cream-light/80'] {
+  color: rgba(255, 255, 255, 0.86) !important;
+}
+
+html.dark [class*='text-cream/85'],
+html.dark [class*='text-cream-light/85'] {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+html.dark [class*='text-cream-light']:not([class*='/']),
+html.dark .text-cream:not([class*='/']) {
+  color: #ffffff !important;
+}
+
+/* Keep text-pink-soft bright pastel pink (never dark purple) on dark surfaces */
+html.dark .text-pink-soft {
+  color: #ff99c5 !important;
+}
+
+/* Keep text-cream-light bright when hovered */
+html.dark .hover\:text-cream-light:hover {
+  color: #ffffff !important;
+}
+
+html.dark .hover\:text-cream:hover {
+  color: #ffffff !important;
+}
+
+/* Keep white icons & text inside active hot pink sidebar pill */
+html.dark .bg-pink .text-navy,
+html.dark .bg-pink + .text-navy,
+html.dark a .bg-pink + svg {
+  color: #ffffff !important;
+}
+
+html.dark .btn-orchid-gradient {
+  background: linear-gradient(120deg, #ff3d8b 0%, #f0297a 55%, #ff65a3 100%);
+  background-size: 185% 185%;
+  background-position: 0% 50%;
+}
+
+html.dark .btn-orchid-gradient:hover:not(:disabled) {
+  background-position: 100% 50%;
+  box-shadow: 0 14px 30px -10px rgba(255, 61, 139, 0.68);
+}
+
+/* Rich Navy panels */
+html.dark .bg-navy {
+  background-color: #0b142e;
+}
+
+html.dark .bg-navy-deep {
+  background-color: #070d20;
+}
+
+/* Active pink sidebar pill in OrganizerLayout */
+html.dark .hover\:bg-navy:hover {
+  background-color: #1c2e63;
+}
+
+html.dark .hover\:text-pink-hover:hover {
+  color: #ff6ba6;
+}
+
+/* Navy + Hot Pink Aurora Mesh Hero */
+html.dark .bg-warm-glow {
+  background:
+    radial-gradient(ellipse 62% 55% at 14% 16%, rgba(255, 61, 139, 0.22), transparent 64%),
+    radial-gradient(ellipse 52% 46% at 88% 20%, rgba(255, 61, 139, 0.14), transparent 62%),
+    linear-gradient(180deg, #0f1b3d 0%, #0b142e 100%);
+}
+
+html.dark .bg-editorial-grid {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 61, 139, 0.08), rgba(15, 27, 61, 0.35));
+}
+
+html.dark .bg-velvet-gradient {
+  background: linear-gradient(145deg, #14224b 0%, #0f1b3d 55%, #091229 100%);
+}
+
+html.dark .text-orchid-gradient {
+  background: linear-gradient(120deg, #ff3d8b 0%, #ff79b0 55%, #ffffff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Re-tint translucent borders & surfaces in dark mode */
+html.dark .ticket-divider {
+  border-top-color: rgba(255, 255, 255, 0.16);
+}
+
+html.dark .ticket-notch-left,
+html.dark .ticket-notch-right {
+  background-color: #0f1b3d !important;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #0f1b3d;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(255, 61, 139, 0.65), rgba(255, 255, 255, 0.35));
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #ff3d8b;
+}
+
+html.dark input,
+html.dark textarea,
+html.dark select {
+  color-scheme: dark;
+}
+
+html.dark .hover\:text-navy:hover {
+  color: #ffffff;
+}
+
+html.dark .hover\:bg-navy\/5:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+html.dark .border-navy\/10,
+html.dark .border-navy\/15,
+html.dark .border-navy\/20 {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+html.dark .bg-navy\/10,
+html.dark .bg-navy\/5 {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+html.dark .bg-white\/80,
+html.dark .bg-white\/90 {
+  background-color: rgba(20, 34, 75, 0.92);
+  color: #ffffff;
+}
+
+/* Keep QR frames pure white so camera scanners always read cleanly */
+html.dark .bg-white.p-4,
+html.dark .bg-white.p-3\.5 {
+  background-color: #ffffff !important;
+}
+
+/* Smooth theme switching */
+body,
+header,
+aside,
+main,
+footer {
+  transition:
+    background-color 0.24s ease,
+    border-color 0.24s ease,
+    color 0.24s ease;
+}
